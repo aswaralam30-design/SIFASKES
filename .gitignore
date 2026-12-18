@@ -7,3 +7,8 @@ coverage/
 .env*
 !.env.example
 .vercel
+
+# SQLite runtime & backup otomatis
+data/*.db-shm
+data/*.db-wal
+storage/backups/AUTO-*.json
