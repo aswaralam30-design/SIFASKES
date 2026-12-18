@@ -5,10 +5,9 @@ let appPromise: Promise<Express> | null = null;
 
 function loadApp(): Promise<Express> {
   if (!appPromise) {
+    // Bundled modules stay half-initialized after a failed first load, so retrying would hide the
+    // original error behind an unrelated one. Keep the first failure until the next deployment.
     appPromise = import('./app').then(({ createApp }) => createApp());
-    appPromise.catch(() => {
-      appPromise = null;
-    });
   }
   return appPromise;
 }
