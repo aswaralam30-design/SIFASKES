@@ -6,10 +6,12 @@ import { SULSEL_OFFICIAL_APILL } from './apillSulselSeed';
 import { generateSulselRoadGeometryJson } from '../src/utils/sulselRoadGeometry';
 import { assertForeignKeysEnabled, runSchemaMigrations } from './migrations';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-export const STORAGE_PHOTOS_DIR = path.resolve(process.cwd(), 'storage', 'photos');
-export const STORAGE_DOCS_DIR = path.resolve(process.cwd(), 'storage', 'documents');
-export const STORAGE_BACKUPS_DIR = path.resolve(process.cwd(), 'storage', 'backups');
+// Filesystem deployment Vercel bersifat read-only; hanya /tmp yang dapat ditulis (dan tidak permanen).
+const STORAGE_ROOT = process.env.VERCEL ? '/tmp/sifaskes' : process.cwd();
+const DATA_DIR = path.resolve(STORAGE_ROOT, 'data');
+export const STORAGE_PHOTOS_DIR = path.resolve(STORAGE_ROOT, 'storage', 'photos');
+export const STORAGE_DOCS_DIR = path.resolve(STORAGE_ROOT, 'storage', 'documents');
+export const STORAGE_BACKUPS_DIR = path.resolve(STORAGE_ROOT, 'storage', 'backups');
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(STORAGE_PHOTOS_DIR, { recursive: true });
@@ -17,7 +19,7 @@ fs.mkdirSync(STORAGE_DOCS_DIR, { recursive: true });
 fs.mkdirSync(STORAGE_BACKUPS_DIR, { recursive: true });
 
 export const DB_FILE_PATH = path.resolve(
-  process.cwd(),
+  STORAGE_ROOT,
   process.env.DB_PATH || 'data/sifaskes.db'
 );
 
