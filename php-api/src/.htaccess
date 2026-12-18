@@ -1,0 +1,2 @@
+# Pastikan seluruh kode sumber PHP di folder src/ tidak dapat dieksekusi langsung via HTTP
+Require all denied

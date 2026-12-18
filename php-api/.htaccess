@@ -1,0 +1,2 @@
+# Lindungi folder akar php-api agar Apache hanya melayani melalui subfolder public/
+Require all denied

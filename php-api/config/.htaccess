@@ -1,0 +1,2 @@
+# Pastikan file konfigurasi database.php tidak pernah dapat diakses via HTTP
+Require all denied
